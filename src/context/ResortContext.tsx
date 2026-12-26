@@ -78,7 +78,7 @@ export interface ResortSettings {
 
 const STORAGE_KEYS = {
   bookings: 'abasewana_bookings_v2',
-  gallery: 'abasewana_gallery_v8',
+  gallery: 'abasewana_gallery_v9',
   reviews: 'abasewana_reviews_v2',
   settings: 'abasewana_settings_v2',
 }
@@ -516,10 +516,10 @@ export function ResortProvider({ children }: { children: ReactNode }) {
     loadFromStorage(STORAGE_KEYS.bookings, SEED_BOOKINGS),
   )
   const [galleryPhotos, setGalleryPhotos] = useState<GalleryPhoto[]>(() =>
-    loadFromStorage(
-      STORAGE_KEYS.gallery,
-      SEED_GALLERY.map((item) => ({ ...item, src: assetUrl(item.src) })),
-    ).map((item) => ({ ...item, src: assetUrl(item.src) })),
+    loadFromStorage(STORAGE_KEYS.gallery, SEED_GALLERY).map((item) => ({
+      ...item,
+      src: assetUrl(item.src),
+    })),
   )
   const [reviews, setReviews] = useState<GuestReview[]>(() =>
     loadFromStorage(STORAGE_KEYS.reviews, SEED_REVIEWS),
