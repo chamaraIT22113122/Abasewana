@@ -158,15 +158,15 @@ export function VillasPage({ onBookOption }: VillasPageProps) {
               return (
                 <article
                   key={villa.id}
-                  className="grid items-start gap-6 rounded-3xl border border-[#DCE3D6] bg-white p-4 shadow-[0_10px_36px_rgba(19,49,26,0.05)] sm:gap-8 sm:p-6 lg:grid-cols-12 lg:p-8"
+                  className="grid w-full max-w-full items-start gap-6 overflow-hidden rounded-3xl border border-[#DCE3D6] bg-white p-4 shadow-[0_10px_36px_rgba(19,49,26,0.05)] sm:gap-8 sm:p-6 lg:grid-cols-12 lg:p-8"
                 >
                   {/* Sticky Split-Screen Visual Column */}
-                  <div className={`lg:sticky lg:top-24 lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                    <div className="group relative overflow-hidden rounded-2xl bg-[#13311A]">
+                  <div className={`min-w-0 w-full lg:sticky lg:top-24 lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                    <div className="group relative w-full overflow-hidden rounded-2xl bg-[#13311A]">
                       <img
                         src={photos[currentIdx]}
                         alt={villa.name}
-                        className="editorial-photo aspect-[16/10] w-full object-cover"
+                        className="editorial-photo aspect-[4/3] w-full object-cover object-center sm:aspect-[16/10]"
                       />
                       <span className="absolute top-3 left-3 rounded-full bg-[#13311A]/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F0B43C] backdrop-blur-sm">
                         Villa {villa.number} • Max {villa.maxGuests} Guests
@@ -213,7 +213,7 @@ export function VillasPage({ onBookOption }: VillasPageProps) {
                     </div>
 
                     {/* Scrollable All-Photos Thumbnail Strip */}
-                    <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1">
+                    <div className="no-scrollbar mt-3 flex w-full min-w-0 gap-2 overflow-x-auto pb-1">
                       {photos.map((img, i) => (
                         <button
                           key={img}
@@ -221,7 +221,7 @@ export function VillasPage({ onBookOption }: VillasPageProps) {
                           onClick={() =>
                             setActivePhotoIdx((prev) => ({ ...prev, [villa.id]: i }))
                           }
-                          className={`h-16 w-22 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 transition ${
+                          className={`h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 transition sm:h-16 sm:w-22 ${
                             i === currentIdx
                               ? 'border-[#D9921E] ring-2 ring-[#D9921E]/30'
                               : 'border-transparent opacity-70 hover:opacity-100'
@@ -239,7 +239,7 @@ export function VillasPage({ onBookOption }: VillasPageProps) {
                   </div>
 
                   {/* Specs Column */}
-                  <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                  <div className={`min-w-0 w-full lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
                     <p className="font-sinhala text-xs font-semibold text-[#D9921E]">
                       {villa.sinhalaSubtitle}
                     </p>

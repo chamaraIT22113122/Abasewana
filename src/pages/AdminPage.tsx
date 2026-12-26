@@ -290,7 +290,7 @@ export function AdminPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
+        <div className="no-scrollbar mt-8 flex w-full min-w-0 gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
           {(
             [
               ['bookings', t.admin.tabBookings, CalendarPlus],

@@ -228,7 +228,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
 
         <div className="mt-12 grid gap-5 lg:grid-cols-12">
           {/* Large Nature Feature Card */}
-          <div className="group relative overflow-hidden rounded-3xl border border-[#DCE3D6] bg-[#13311A] shadow-sm lg:col-span-7">
+          <div className="group relative min-w-0 overflow-hidden rounded-3xl border border-[#DCE3D6] bg-[#13311A] shadow-sm lg:col-span-7">
             <img
               src={assetUrl('/images/villa1/balcony/v1-bal-10.jpeg')}
               alt="Lush mango trees and coconut palm lawn at Aba Sewana"
@@ -249,7 +249,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
           </div>
 
           {/* Right Stacked Bento */}
-          <div className="grid gap-5 lg:col-span-5">
+          <div className="grid min-w-0 gap-5 lg:col-span-5">
             <div className="group relative overflow-hidden rounded-3xl border border-[#DCE3D6] bg-[#13311A] shadow-sm">
               <img
                 src={assetUrl('/images/villa2/living-kitchen/v2-lk-7.jpeg')}
