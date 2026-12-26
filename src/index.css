@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sinhala: "Noto Serif Sinhala", serif;
+
+  --color-ivory: #F8F5EC;
+  --color-ivory-deep: #EFE9D8;
+  --color-forest: #13311A;
+  --color-forest-mid: #1D4A27;
+  --color-leaf: #2E6B38;
+  --color-mango: #D9921E;
+  --color-mango-bright: #F0B43C;
+  --color-mango-soft: #FBF1D9;
+  --color-ink: #172118;
+  --color-ink-muted: #4E5B50;
+  --color-sage: #E6EFE3;
+  --color-hairline: #DCE3D6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    transition: background-color 400ms ease, color 400ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-sinhala {
+  font-family: var(--font-sinhala);
+}
+
+/* Evening Mango Glow Theme Overrides */
+html[data-theme="evening"],
+html[data-theme="evening"] body {
+  background-color: #0B170E;
+  color: #F3EFE4;
+}
+
+html[data-theme="evening"] .nature-paper-bg {
+  background-color: #0B170E;
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(240, 180, 60, 0.12), transparent 36%),
+    radial-gradient(circle at 8% 80%, rgba(46, 107, 56, 0.2), transparent 40%);
+}
+
+html[data-theme="evening"] .bg-white {
+  background-color: #122417 !important;
+  color: #F3EFE4;
+}
+
+html[data-theme="evening"] .bg-\[\#F8F5EC\],
+html[data-theme="evening"] .bg-\[\#F8F5EC\]\/60,
+html[data-theme="evening"] .bg-\[\#F8F5EC\]\/70,
+html[data-theme="evening"] .bg-\[\#F8F5EC\]\/50 {
+  background-color: #0F1F14 !important;
+}
+
+html[data-theme="evening"] .text-\[\#13311A\],
+html[data-theme="evening"] .text-\[\#172118\] {
+  color: #F5F1E6 !important;
+}
+
+html[data-theme="evening"] .text-\[\#4E5B50\] {
+  color: #A7B8AA !important;
+}
+
+html[data-theme="evening"] .border-\[\#DCE3D6\] {
+  border-color: rgba(240, 180, 60, 0.16) !important;
+}
+
+html[data-theme="evening"] .bg-\[\#E6EFE3\],
+html[data-theme="evening"] .bg-\[\#E6EFE3\]\/80 {
+  background-color: #193420 !important;
+}
+
+html[data-theme="evening"] .bg-\[\#FBF1D9\]\/85,
+html[data-theme="evening"] .bg-\[\#FBF1D9\]\/60 {
+  background-color: rgba(217, 146, 30, 0.14) !important;
+}
+
+/* Lush organic botanical canopy gradient */
+.mango-canopy-bg {
+  background-color: #102815;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 85% 10%, rgba(240, 180, 60, 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, rgba(46, 107, 56, 0.38), transparent 60%);
+}
+
+.nature-paper-bg {
+  background-color: #F8F5EC;
+  background-image:
+    radial-gradient(circle at 92% 6%, rgba(217, 146, 30, 0.1), transparent 36%),
+    radial-gradient(circle at 6% 80%, rgba(46, 107, 56, 0.08), transparent 38%);
+}
+
+.editorial-photo {
+  filter: contrast(1.03) saturate(1.06) brightness(1.01);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+
+.editorial-photo:hover {
+  filter: contrast(1.06) saturate(1.1) brightness(1.03);
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.09);
+  }
+}
+
+.animate-ken-burns {
+  animation: slowZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F5EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #BDD0B8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #13311A;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #ebill-printable,
+  #ebill-printable * {
+    visibility: visible;
+  }
+  #ebill-printable {
+    position: fixed;
+    inset: 0;
+    background: white !important;
+    color: #13311A !important;
+    padding: 24px !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
