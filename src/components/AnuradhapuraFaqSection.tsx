@@ -44,7 +44,7 @@ export function AnuradhapuraFaqSection() {
       aria-labelledby="anuradhapura-faq-heading"
       className="border-t border-[#DCE3D6] bg-[#F8F5EC] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <div className="fluid-container">
         {/* Answer-First GEO Summary Block (Directly Quotable by Google AI Overviews, ChatGPT & Perplexity) */}
         <div className="rounded-3xl border border-[#DCE3D6] bg-white p-6 shadow-xs sm:p-8">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#D9921E]">

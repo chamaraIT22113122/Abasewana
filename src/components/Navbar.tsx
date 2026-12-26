@@ -39,14 +39,14 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const isEvening = theme === 'evening'
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 pt-3 transition-all duration-300 sm:px-6 sm:pt-4">
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 pt-2.5 transition-all duration-300 sm:px-5 sm:pt-3.5 lg:px-8">
       <div
-        className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+        className={`mx-auto flex w-full max-w-[1680px] items-center justify-between gap-2 transition-all duration-500 ${
           useSolidBar
             ? isEvening
-              ? 'max-w-6xl rounded-full border border-[#F0B43C]/20 bg-[#0F2014]/90 px-4 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6'
-              : 'max-w-6xl rounded-full border border-[#DCE3D6]/90 bg-[#F8F5EC]/92 px-4 py-2.5 shadow-[0_12px_40px_rgba(19,49,26,0.1)] backdrop-blur-xl sm:px-6'
-            : 'max-w-7xl rounded-full border border-[#F8F5EC]/15 bg-[#0E2413]/50 px-4 py-2.5 backdrop-blur-md sm:px-6'
+              ? 'rounded-full border border-[#F0B43C]/20 bg-[#0F2014]/92 px-3.5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6 sm:py-2.5'
+              : 'rounded-full border border-[#DCE3D6]/90 bg-[#F8F5EC]/94 px-3.5 py-2 shadow-[0_12px_40px_rgba(19,49,26,0.1)] backdrop-blur-xl sm:px-6 sm:py-2.5'
+            : 'rounded-full border border-[#F8F5EC]/15 bg-[#0E2413]/50 px-3.5 py-2 backdrop-blur-md sm:px-6 sm:py-2.5'
         }`}
       >
         {/* Brand Logo */}

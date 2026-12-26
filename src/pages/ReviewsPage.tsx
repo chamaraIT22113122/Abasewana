@@ -61,8 +61,8 @@ export function ReviewsPage() {
   }
 
   return (
-    <div className="nature-paper-bg pt-28 pb-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <div className="nature-paper-bg pt-24 pb-24 sm:pt-28">
+      <div className="fluid-container">
         {/* Header + Score Summary */}
         <div className="grid items-end gap-8 border-b border-[#DCE3D6] pb-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
@@ -70,7 +70,7 @@ export function ReviewsPage() {
               <MessageSquareHeart className="h-4 w-4 text-[#2E6B38]" />
               {t.reviews.badge}
             </span>
-            <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-[#13311A] sm:text-6xl">
+            <h1 className="mt-2 font-display text-[clamp(2.25rem,5vw,4rem)] font-medium tracking-tight text-[#13311A]">
               {t.reviews.title}
             </h1>
             <p className="mt-3 max-w-2xl text-base text-[#4E5B50]">

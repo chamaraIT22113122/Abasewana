@@ -79,8 +79,8 @@ export function VillasPage({ onBookOption }: VillasPageProps) {
   }
 
   return (
-    <div className="nature-paper-bg pt-28 pb-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <div className="nature-paper-bg pt-24 pb-24 sm:pt-28">
+      <div className="fluid-container">
         {/* Page Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -90,7 +90,7 @@ export function VillasPage({ onBookOption }: VillasPageProps) {
           <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#D9921E]">
             {t.villas.badge}
           </span>
-          <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-[#13311A] sm:text-6xl">
+          <h1 className="mt-2 font-display text-[clamp(2.25rem,5vw,4rem)] font-medium tracking-tight text-[#13311A]">
             {t.villas.title}
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[#4E5B50]">
@@ -345,7 +345,7 @@ export function VillasPage({ onBookOption }: VillasPageProps) {
           </div>
         ) : (
           /* INDIVIDUAL ROOMS VIEW — All 4 Rooms Matched Strictly to Folders */
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {ALL_BOOKABLE_OPTIONS.filter(
               (o) =>
                 o.id === 'villa1-balcony' ||

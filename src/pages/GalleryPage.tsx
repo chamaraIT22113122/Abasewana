@@ -126,8 +126,8 @@ export function GalleryPage() {
   }
 
   return (
-    <div className="nature-paper-bg pt-28 pb-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <div className="nature-paper-bg pt-24 pb-24 sm:pt-28">
+      <div className="fluid-container">
         {/* Minimal Editorial Header */}
         <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -135,7 +135,7 @@ export function GalleryPage() {
               <Camera className="h-4 w-4 text-[#2E6B38]" />
               {t.gallery.badge}
             </span>
-            <h1 className="mt-2 font-display text-5xl leading-[0.98] font-medium tracking-tight text-[#13311A] sm:text-6xl">
+            <h1 className="mt-2 font-display text-[clamp(2.35rem,5vw,4.25rem)] leading-[0.98] font-medium tracking-tight text-[#13311A]">
               {t.gallery.titleStart} <span className="italic text-[#D9921E]">{t.gallery.titleAccent}</span>
             </h1>
           </div>
@@ -211,7 +211,7 @@ export function GalleryPage() {
         </div>
 
         {/* BORDERLESS ASYMMETRIC EDITORIAL MASONRY */}
-        <div className="mt-8 columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
+        <div className="mt-8 columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3 2xl:columns-4">
           {filtered.map((item, idx) => {
             const aspectClass = MASONRY_ASPECTS[idx % MASONRY_ASPECTS.length]
             return (

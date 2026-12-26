@@ -228,8 +228,8 @@ export function AdminPage() {
   }
 
   return (
-    <div className="nature-paper-bg pt-28 pb-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <div className="nature-paper-bg pt-24 pb-24 sm:pt-28">
+      <div className="fluid-container">
         {/* Top Bar */}
         <div className="flex flex-col justify-between gap-4 border-b border-[#DCE3D6] pb-6 sm:flex-row sm:items-center">
           <div>
@@ -290,7 +290,7 @@ export function AdminPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
           {(
             [
               ['bookings', t.admin.tabBookings, CalendarPlus],

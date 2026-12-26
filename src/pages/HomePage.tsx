@@ -77,7 +77,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
   return (
     <div className="nature-paper-bg overflow-x-clip">
       {/* CINEMATIC MANGO-NATURE HERO */}
-      <section className="relative flex min-h-[88vh] w-full flex-col justify-end overflow-hidden bg-[#0E2312] pt-24 pb-10 sm:min-h-[96vh] sm:pt-28 sm:pb-16">
+      <section className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0E2312] pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pb-16">
         {HERO_SLIDES.map((s, i) => (
           <div
             key={s.src}
@@ -98,7 +98,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         {/* Soft Mango Golden Sunbeam Glow */}
         <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-[#F0B43C]/20 blur-3xl" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <div className="fluid-container relative z-10">
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <motion.div
               initial={{ opacity: 0, y: 26 }}
@@ -113,7 +113,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
                 </span>
               </div>
 
-              <h1 className="mt-4 font-display text-[2.65rem] leading-[1.01] font-medium tracking-tight text-[#F8F5EC] sm:mt-5 sm:text-6xl lg:text-[5.25rem]">
+              <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.99] font-medium tracking-tight text-[#F8F5EC] sm:mt-5">
                 {lang === 'si' ? (
                   <span className="font-sinhala leading-tight">
                     අඹ සෙවණේ නිදහස් <span className="text-[#F0B43C]">නිවාඩුවක්.</span>
@@ -206,7 +206,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       </div>
 
       {/* NATURE & MANGO GROUNDS BENTO SECTION */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <section className="fluid-container py-16 sm:py-24 lg:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[#D9921E]">
@@ -297,7 +297,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
 
       {/* TWO VILLAS QUICK TEASER STRIP */}
       <section className="mango-canopy-bg py-20 text-[#F8F5EC] sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="fluid-container">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[#F0B43C]">
@@ -386,7 +386,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
       </section>
 
       {/* GUEST SELFIES & STORIES SOCIAL WALL */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <section className="fluid-container py-16 sm:py-24 lg:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-[#D9921E]">
@@ -443,7 +443,7 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
         )}
 
         {/* Featured Reviews */}
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featuredReviews.map((rev) => (
             <article
               key={rev.id}

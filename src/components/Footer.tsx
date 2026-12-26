@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="mango-canopy-bg border-t border-[#2E6B38]/30 pt-14 pb-28 text-[#F8F5EC] md:pt-16 md:pb-12">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="fluid-container">
         <div className="grid gap-10 border-b border-[#F8F5EC]/15 pb-12 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5">
