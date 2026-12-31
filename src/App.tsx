@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { BookingModal } from './components/BookingModal'
 import { RouteSeo } from './components/RouteSeo'
+import { LogoSplashLoader } from './components/LogoSplashLoader'
 import { HomePage } from './pages/HomePage'
 import { VillasPage } from './pages/VillasPage'
 import { GalleryPage } from './pages/GalleryPage'
@@ -50,6 +51,7 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8F5EC] text-[#172118]">
+      <LogoSplashLoader />
       <RouteSeo />
       <ScrollToTop />
       <Navbar onOpenBooking={(id) => handleOpenBooking(id)} />
