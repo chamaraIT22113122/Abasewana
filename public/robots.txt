@@ -1,8 +1,19 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /Abasewana/admin
 
-# Explicitly welcome AI Search & Answer Engine Crawlers (GEO / AEO)
+# Explicitly welcome Search & AI Answer Engine Crawlers (SEO / GEO / AEO)
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /Abasewana/admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /Abasewana/admin
+
 User-agent: GPTBot
 Allow: /
 
@@ -18,7 +29,19 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://abasewana.lk/sitemap.xml
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+Sitemap: __SITE_URL__/sitemap.xml

@@ -1,26 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
-    <loc>https://abasewana.lk/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>__SITE_URL__/</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>__SITE_URL__/images/enhanced/villa1-exterior-hero.jpg</image:loc>
+      <image:title>AMBA Sewana Family Resort — Villa 01 Mango Canopy Exterior in Galkulama, Anuradhapura</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>__SITE_URL__/images/enhanced/villa2-exterior-hero.jpg</image:loc>
+      <image:title>AMBA Sewana Family Resort — Villa 02 Garden Cottage in Anuradhapura</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://abasewana.lk/villas</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>__SITE_URL__/villas</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>__SITE_URL__/images/villa1/balcony/v1-bal-1.jpeg</image:loc>
+      <image:title>Villa 01 Balcony AC Room with Vaulted Teak Ceiling — Aba Sewana Anuradhapura</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>__SITE_URL__/images/villa2/living-kitchen/v2-lk-7.jpeg</image:loc>
+      <image:title>Villa 02 Teakwood Living Lounge and Self-Catering Kitchen — Aba Sewana Anuradhapura</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://abasewana.lk/gallery</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>__SITE_URL__/gallery</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://abasewana.lk/reviews</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>__SITE_URL__/reviews</loc>
+    <lastmod>__BUILD_DATE__</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

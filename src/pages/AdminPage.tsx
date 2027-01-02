@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   CalendarPlus,
   Check,
   CheckCircle2,
   FileText,
   ImagePlus,
+  KeyRound,
   Lock,
   LogOut,
   MessageCircle,
@@ -12,6 +13,7 @@ import {
   Plus,
   Printer,
   Settings,
+  ShieldCheck,
   Star,
   Trash2,
   Upload,
@@ -28,6 +30,23 @@ import {
   type BookingStatus,
   type GalleryPhoto,
 } from '../context/ResortContext'
+import {
+  clearFailedAttempts,
+  endAdminSession,
+  getLockoutRemainingSeconds,
+  isAdminConfigured,
+  isAdminSessionActive,
+  recordFailedAttempt,
+  setAdminPasscode,
+  startAdminSession,
+  verifyAdminPasscode,
+} from '../utils/adminAuth'
+
+function getIsoOffsetDate(daysFromToday: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() + daysFromToday)
+  return d.toISOString().slice(0, 10)
+}
 
 type AdminTab = 'bookings' | 'ebill' | 'gallery' | 'reviews' | 'settings'
 
@@ -49,21 +68,41 @@ export function AdminPage() {
   } = useResort()
   const t = getT(lang)
 
-  const [unlocked, setUnlocked] = useState(false)
+  const [configured, setConfigured] = useState<boolean>(() => isAdminConfigured())
+  const [unlocked, setUnlocked] = useState<boolean>(() => isAdminSessionActive())
   const [pinInput, setPinInput] = useState('')
-  const [pinError, setPinError] = useState(false)
+  const [setupPasscode, setSetupPasscode] = useState('')
+  const [setupConfirm, setSetupConfirm] = useState('')
+  const [authError, setAuthError] = useState('')
+  const [lockoutSeconds, setLockoutSeconds] = useState<number>(() => getLockoutRemainingSeconds())
   const [activeTab, setActiveTab] = useState<AdminTab>('bookings')
 
-  // New Booking Form State
+  // Passcode rotation state (Settings tab)
+  const [currentPasscode, setCurrentPasscode] = useState('')
+  const [nextPasscode, setNextPasscode] = useState('')
+  const [confirmNextPasscode, setConfirmNextPasscode] = useState('')
+  const [passcodeMessage, setPasscodeMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
+
+  // New Booking Form State (dynamic dates relative to today)
   const [newGuestName, setNewGuestName] = useState('')
   const [newGuestPhone, setNewGuestPhone] = useState('')
   const [newOptionId, setNewOptionId] = useState('villa1-full')
-  const [newCheckIn, setNewCheckIn] = useState('2027-01-12')
-  const [newCheckOut, setNewCheckOut] = useState('2027-01-14')
+  const [newCheckIn, setNewCheckIn] = useState(() => getIsoOffsetDate(1))
+  const [newCheckOut, setNewCheckOut] = useState(() => getIsoOffsetDate(3))
   const [newGuests, setNewGuests] = useState(8)
   const [newAdvance, setNewAdvance] = useState(5000)
   const [newStatus, setNewStatus] = useState<BookingStatus>('confirmed')
   const [notifyWhatsappOnSave, setNotifyWhatsappOnSave] = useState(true)
+
+  useEffect(() => {
+    if (lockoutSeconds <= 0) return
+    const timer = window.setInterval(() => {
+      const rem = getLockoutRemainingSeconds()
+      setLockoutSeconds(rem)
+      if (rem <= 0) window.clearInterval(timer)
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [lockoutSeconds])
 
   // E-Bill State
   const [selectedBillId, setSelectedBillId] = useState<string>(bookings[0]?.id ?? '')
@@ -98,14 +137,75 @@ export function AdminPage() {
     }
   }, [bookings, galleryPhotos.length])
 
-  const handleUnlock = (e: React.FormEvent) => {
+  const handleFirstTimeSetup = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (pinInput.trim() === settings.adminPin) {
-      setUnlocked(true)
-      setPinError(false)
-    } else {
-      setPinError(true)
+    setAuthError('')
+    const trimmed = setupPasscode.trim()
+    if (trimmed.length < 6) {
+      setAuthError('Passcode must be at least 6 characters long.')
+      return
     }
+    if (trimmed !== setupConfirm.trim()) {
+      setAuthError('Passcodes do not match.')
+      return
+    }
+    await setAdminPasscode(trimmed)
+    setConfigured(true)
+    startAdminSession()
+    setUnlocked(true)
+    setSetupPasscode('')
+    setSetupConfirm('')
+  }
+
+  const handleUnlock = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setAuthError('')
+    const remaining = getLockoutRemainingSeconds()
+    if (remaining > 0) {
+      setLockoutSeconds(remaining)
+      setAuthError(`Too many attempts. Try again in ${remaining}s.`)
+      return
+    }
+    const valid = await verifyAdminPasscode(pinInput)
+    if (valid) {
+      clearFailedAttempts()
+      startAdminSession()
+      setUnlocked(true)
+      setPinInput('')
+      setAuthError('')
+    } else {
+      const { lockedSeconds } = recordFailedAttempt()
+      if (lockedSeconds > 0) {
+        setLockoutSeconds(lockedSeconds)
+        setAuthError(`Too many failed attempts. Locked for ${lockedSeconds}s.`)
+      } else {
+        setAuthError('Incorrect passcode. Please try again.')
+      }
+    }
+  }
+
+  const handleChangePasscode = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setPasscodeMessage(null)
+    const ok = await verifyAdminPasscode(currentPasscode)
+    if (!ok) {
+      setPasscodeMessage({ type: 'err', text: 'Current passcode is incorrect.' })
+      return
+    }
+    if (nextPasscode.trim().length < 6) {
+      setPasscodeMessage({ type: 'err', text: 'New passcode must be at least 6 characters.' })
+      return
+    }
+    if (nextPasscode.trim() !== confirmNextPasscode.trim()) {
+      setPasscodeMessage({ type: 'err', text: 'New passcodes do not match.' })
+      return
+    }
+    await setAdminPasscode(nextPasscode.trim())
+    startAdminSession()
+    setCurrentPasscode('')
+    setNextPasscode('')
+    setConfirmNextPasscode('')
+    setPasscodeMessage({ type: 'ok', text: 'Admin passcode updated securely.' })
   }
 
   const handleCreateBooking = (e: React.FormEvent) => {
@@ -174,54 +274,107 @@ export function AdminPage() {
     setImgPreview('')
   }
 
-  // PIN LOCK SCREEN
+  // PASSCODE LOCK / FIRST-TIME SETUP SCREEN (Zero hardcoded credentials)
   if (!unlocked) {
     return (
       <div className="nature-paper-bg flex min-h-[85vh] items-center justify-center px-5 pt-28 pb-20">
         <div className="w-full max-w-md rounded-3xl border border-[#DCE3D6] bg-white p-8 shadow-xl">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E6EFE3] text-[#13311A]">
-            <Lock className="h-7 w-7" />
+            {configured ? <Lock className="h-7 w-7" /> : <ShieldCheck className="h-7 w-7" />}
           </div>
           <h1 className="mt-5 text-center font-display text-3xl font-semibold text-[#13311A]">
-            {t.admin.lockTitle}
+            {configured ? t.admin.lockTitle : 'Initialize Owner Access'}
           </h1>
           <p className="mt-2 text-center text-xs leading-relaxed text-[#4E5B50]">
-            {t.admin.lockDesc}
+            {configured
+              ? t.admin.lockDesc
+              : 'No admin passcode is configured on this device yet. Create a private owner passcode (6+ characters) stored as a SHA-256 hash.'}
           </p>
 
-          <form onSubmit={handleUnlock} className="mt-6 space-y-4">
-            <div>
-              <label
-                htmlFor="admin-pin"
-                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4E5B50]"
-              >
-                {t.admin.enterPin}
-              </label>
-              <input
-                id="admin-pin"
-                type="password"
-                value={pinInput}
-                onChange={(e) => setPinInput(e.target.value)}
-                placeholder="••••"
-                className="w-full rounded-xl border border-[#DCE3D6] bg-[#F8F5EC]/60 px-4 py-3 text-center text-lg font-bold tracking-[0.4em] outline-none focus:border-[#13311A]"
-              />
-              {pinError && (
-                <p className="mt-1.5 text-center text-xs font-semibold text-[#C44536]">
-                  Incorrect PIN. Try again.
-                </p>
+          {!configured ? (
+            <form onSubmit={handleFirstTimeSetup} className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="setup-passcode"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4E5B50]"
+                >
+                  Create Owner Passcode
+                </label>
+                <input
+                  id="setup-passcode"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  minLength={6}
+                  value={setupPasscode}
+                  onChange={(e) => setSetupPasscode(e.target.value)}
+                  placeholder="Minimum 6 characters"
+                  className="w-full rounded-xl border border-[#DCE3D6] bg-[#F8F5EC]/60 px-4 py-3 text-center text-base font-semibold tracking-widest outline-none focus:border-[#13311A]"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="setup-confirm"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4E5B50]"
+                >
+                  Confirm Passcode
+                </label>
+                <input
+                  id="setup-confirm"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  minLength={6}
+                  value={setupConfirm}
+                  onChange={(e) => setSetupConfirm(e.target.value)}
+                  placeholder="Re-enter passcode"
+                  className="w-full rounded-xl border border-[#DCE3D6] bg-[#F8F5EC]/60 px-4 py-3 text-center text-base font-semibold tracking-widest outline-none focus:border-[#13311A]"
+                />
+              </div>
+              {authError && (
+                <p className="text-center text-xs font-semibold text-[#C44536]">{authError}</p>
               )}
-              <p className="mt-2 text-center text-[11px] text-[#4E5B50]">
-                Default demo PIN: <strong className="text-[#13311A]">1234</strong> (changeable in
-                Settings)
-              </p>
-            </div>
-            <button
-              type="submit"
-              className="w-full cursor-pointer rounded-full bg-[#13311A] py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F8F5EC] transition hover:bg-[#1D4A27]"
-            >
-              {t.admin.unlockBtn}
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="w-full cursor-pointer rounded-full bg-[#13311A] py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F8F5EC] transition hover:bg-[#1D4A27]"
+              >
+                Set Passcode &amp; Unlock
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleUnlock} className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="admin-pin"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#4E5B50]"
+                >
+                  {t.admin.enterPin}
+                </label>
+                <input
+                  id="admin-pin"
+                  type="password"
+                  autoComplete="current-password"
+                  disabled={lockoutSeconds > 0}
+                  value={pinInput}
+                  onChange={(e) => setPinInput(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full rounded-xl border border-[#DCE3D6] bg-[#F8F5EC]/60 px-4 py-3 text-center text-lg font-bold tracking-[0.3em] outline-none focus:border-[#13311A] disabled:opacity-50"
+                />
+                {authError && (
+                  <p className="mt-2 text-center text-xs font-semibold text-[#C44536]">
+                    {authError}
+                  </p>
+                )}
+              </div>
+              <button
+                type="submit"
+                disabled={lockoutSeconds > 0 || !pinInput.trim()}
+                className="w-full cursor-pointer rounded-full bg-[#13311A] py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F8F5EC] transition hover:bg-[#1D4A27] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {lockoutSeconds > 0 ? `Locked (${lockoutSeconds}s)` : t.admin.unlockBtn}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     )
@@ -243,6 +396,7 @@ export function AdminPage() {
           <button
             type="button"
             onClick={() => {
+              endAdminSession()
               setUnlocked(false)
               setPinInput('')
             }}
@@ -942,94 +1096,215 @@ export function AdminPage() {
 
         {/* TAB 5: RESORT SETTINGS */}
         {activeTab === 'settings' && (
-          <div className="mt-8 max-w-2xl rounded-3xl border border-[#DCE3D6] bg-white p-7">
-            <h2 className="font-display text-2xl font-semibold text-[#13311A]">
-              Resort Contact, Map &amp; Admin PIN
-            </h2>
-            <p className="mt-1 text-xs text-[#4E5B50]">
-              Changes update your WhatsApp booking buttons, E-Bill footer, and map link live.
-            </p>
+          <div className="mt-8 grid gap-8 lg:grid-cols-12">
+            <div className="rounded-3xl border border-[#DCE3D6] bg-white p-7 lg:col-span-7">
+              <h2 className="font-display text-2xl font-semibold text-[#13311A]">
+                Resort Contact, Map &amp; Coordinates
+              </h2>
+              <p className="mt-1 text-xs text-[#4E5B50]">
+                Changes update your WhatsApp booking buttons, E-Bill footer, Google Map pin, and
+                SEO/GEO structured data live.
+              </p>
 
-            {settingsSaved && (
-              <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#E6EFE3] px-4 py-2.5 text-xs font-semibold text-[#13311A]">
-                <CheckCircle2 className="h-4 w-4 text-[#2E6B38]" />
-                Settings saved!
-              </div>
-            )}
+              {settingsSaved && (
+                <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#E6EFE3] px-4 py-2.5 text-xs font-semibold text-[#13311A]">
+                  <CheckCircle2 className="h-4 w-4 text-[#2E6B38]" />
+                  Settings saved!
+                </div>
+              )}
 
-            <div className="mt-5 space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
+                      WhatsApp Number (with 94)
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.whatsappNumber}
+                      onChange={(e) => updateSettings({ whatsappNumber: e.target.value })}
+                      className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
+                      Display Phone
+                    </label>
+                    <input
+                      type="text"
+                      value={settings.phoneDisplay}
+                      onChange={(e) => updateSettings({ phoneDisplay: e.target.value })}
+                      className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
-                    WhatsApp Number (with 94)
+                    Contact Email
                   </label>
                   <input
-                    type="text"
-                    value={settings.whatsappNumber}
-                    onChange={(e) => updateSettings({ whatsappNumber: e.target.value })}
+                    type="email"
+                    value={settings.email}
+                    onChange={(e) => updateSettings({ email: e.target.value })}
                     className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
                   />
                 </div>
+
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
-                    Display Phone
+                    Full Resort Address
                   </label>
                   <input
                     type="text"
-                    value={settings.phoneDisplay}
-                    onChange={(e) => updateSettings({ phoneDisplay: e.target.value })}
+                    value={settings.locationAddress}
+                    onChange={(e) => updateSettings({ locationAddress: e.target.value })}
                     className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
                   />
                 </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
+                    Google Maps Share Link
+                  </label>
+                  <input
+                    type="url"
+                    value={settings.googleMapsUrl}
+                    onChange={(e) => updateSettings({ googleMapsUrl: e.target.value })}
+                    className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
+                      GPS Latitude
+                    </label>
+                    <input
+                      type="number"
+                      step="0.0000001"
+                      value={settings.latitude}
+                      onChange={(e) =>
+                        updateSettings({
+                          latitude: Number(e.target.value) || RESORT_CONFIG.latitude,
+                          googleMapsEmbedUrl: '',
+                        })
+                      }
+                      className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
+                      GPS Longitude
+                    </label>
+                    <input
+                      type="number"
+                      step="0.0000001"
+                      value={settings.longitude}
+                      onChange={(e) =>
+                        updateSettings({
+                          longitude: Number(e.target.value) || RESORT_CONFIG.longitude,
+                          googleMapsEmbedUrl: '',
+                        })
+                      }
+                      className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm font-mono"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSettingsSaved(true)
+                    setTimeout(() => setSettingsSaved(false), 2500)
+                  }}
+                  className="cursor-pointer rounded-full bg-[#13311A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#F8F5EC]"
+                >
+                  Save Settings
+                </button>
               </div>
+            </div>
+
+            {/* Secure Passcode Rotation Card */}
+            <form
+              onSubmit={handleChangePasscode}
+              className="space-y-4 self-start rounded-3xl border border-[#DCE3D6] bg-white p-7 lg:col-span-5"
+            >
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E6EFE3] text-[#13311A]">
+                  <KeyRound className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="font-display text-2xl font-semibold text-[#13311A]">
+                    Change Owner Passcode
+                  </h2>
+                  <p className="text-xs text-[#4E5B50]">Stored securely as a SHA-256 hash.</p>
+                </div>
+              </div>
+
+              {passcodeMessage && (
+                <div
+                  className={`rounded-xl px-4 py-2.5 text-xs font-semibold ${
+                    passcodeMessage.type === 'ok'
+                      ? 'bg-[#E6EFE3] text-[#13311A]'
+                      : 'bg-red-50 text-red-700'
+                  }`}
+                >
+                  {passcodeMessage.text}
+                </div>
+              )}
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
-                  Full Resort Address
+                  Current Passcode
                 </label>
                 <input
-                  type="text"
-                  value={settings.locationAddress}
-                  onChange={(e) => updateSettings({ locationAddress: e.target.value })}
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  value={currentPasscode}
+                  onChange={(e) => setCurrentPasscode(e.target.value)}
                   className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
-                  Google Maps Link
+                  New Passcode (6+ characters)
                 </label>
                 <input
-                  type="url"
-                  value={settings.googleMapsUrl}
-                  onChange={(e) => updateSettings({ googleMapsUrl: e.target.value })}
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  minLength={6}
+                  value={nextPasscode}
+                  onChange={(e) => setNextPasscode(e.target.value)}
                   className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-[#4E5B50]">
-                  Admin Portal PIN
+                  Confirm New Passcode
                 </label>
                 <input
-                  type="text"
-                  value={settings.adminPin}
-                  onChange={(e) => updateSettings({ adminPin: e.target.value })}
-                  className="w-40 rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm font-bold"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  minLength={6}
+                  value={confirmNextPasscode}
+                  onChange={(e) => setConfirmNextPasscode(e.target.value)}
+                  className="w-full rounded-xl border border-[#DCE3D6] px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               <button
-                type="button"
-                onClick={() => {
-                  setSettingsSaved(true)
-                  setTimeout(() => setSettingsSaved(false), 2500)
-                }}
-                className="cursor-pointer rounded-full bg-[#13311A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#F8F5EC]"
+                type="submit"
+                className="w-full cursor-pointer rounded-full bg-[#13311A] py-3 text-xs font-bold uppercase tracking-wider text-[#F8F5EC] hover:bg-[#1D4A27]"
               >
-                Save Settings
+                Update Passcode
               </button>
-            </div>
+            </form>
           </div>
         )}
       </div>

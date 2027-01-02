@@ -1,0 +1,53 @@
+# Aba Sewana Family Resort (AMBA Sewana — අඹ සෙවන) — Complete Structured Reference
+
+## Identity & Positioning
+- **Brand Name:** Aba Sewana Family Resort / AMBA Sewana Family Resort — අඹ සෙවන
+- **Category:** Family Resort, Hotel, Holiday Bungalow, Private AC Villas & Group Accommodation in Anuradhapura, Sri Lanka
+- **Best For:** Family vacations in Anuradhapura, pilgrimage groups visiting Jaya Sri Maha Bodhi & Ruwanwelisaya, budget-friendly AC rooms in Anuradhapura, self-catering holiday bungalows, and full-compound group stays up to 25 guests.
+- **Languages Supported:** English (`en`) and Sinhala (`si`)
+
+## Exact Location & Access
+- **Address:** Galkulama 50036, Anuradhapura, North Central Province, Sri Lanka
+- **District / Province:** Anuradhapura District, North Central Province (`LK-71`)
+- **GPS Coordinates:** Latitude `8.2996462`, Longitude `80.4799977`
+- **Google Maps Pin:** https://maps.app.goo.gl/KCvhkf1fonxYYKpTA?g_st=ic
+- **Parking:** Large, fenced, complimentary on-site private parking suitable for multiple family cars, Toyota HiAce vans, and pilgrimage tour coaches.
+
+## Accommodations & Exact Specifications
+
+### Villa 01 — The Mango Canopy Villa (Two-Story Private Villa)
+- **Full Villa Rate:** LKR 15,000 / night (up to 15 guests; extra mattresses provided on request)
+- **Individual Room Options:**
+  - With Balcony AC Room: LKR 8,000 / night (2 triple beds, private upper balcony overlooking mango & palm lawn, vaulted teak ceiling, AC, hot water)
+  - Without Balcony AC Room: LKR 7,000 / night (2 triple beds, vaulted teak ceiling, AC, hot water)
+- **Kitchen & Appliances:** Gas cooker, rice cooker, refrigerator, full self-catering kitchen setup
+- **Included Extras:** Air conditioning in all rooms, hot-water washrooms, sound speaker, extra mattresses on request, upper balcony
+
+### Villa 02 — The Garden Cottage Villa (Single-Story Family Cottage)
+- **Full Villa Rate:** LKR 8,000 / night (up to 10 guests)
+- **Individual Room Options:**
+  - Room 01 (AC): LKR 4,000 / night (1 double bed + 1 single bed, AC, hot-water heater washroom)
+  - Room 02 (AC): LKR 4,000 / night (1 double bed + 1 single bed, AC, hot-water heater washroom)
+- **Kitchen & Appliances:** Gas cooker, rice cooker, in-villa washing machine, hot-water heater
+- **Included Extras:** Handcrafted teakwood living lounge, full AC in both rooms, sound speaker, shaded porch
+
+### Complete Resort Buyout (Villa 01 + Villa 02)
+- **Rate:** LKR 23,000 / night
+- **Capacity:** Up to 25 guests across all 4 AC bedrooms, both self-catering kitchens, teak lounge, washing machine, refrigerator, sound speakers, and full mango-tree garden & parking compound.
+
+## Frequently Asked Questions
+1. **What is the starting price for an AC room in Anuradhapura at Aba Sewana?**
+   LKR 4,000 per night for an air-conditioned room with hot water in Villa 02.
+2. **Can large families or pilgrimage groups stay together?**
+   Yes — Villa 01 hosts up to 15 guests, Villa 02 hosts up to 10 guests, and both villas together host up to 25 guests with free van and bus parking.
+3. **Can guests cook their own meals?**
+   Yes — both villas have self-catering kitchens with gas cookers and rice cookers (plus a refrigerator in Villa 01 and a washing machine in Villa 02).
+4. **How do guests check availability and book?**
+   Guests can check live booked/available dates on __SITE_URL__/villas and reserve directly via WhatsApp with zero third-party commission.
+
+## Canonical URLs
+- Home: __SITE_URL__/
+- Villas & Live Calendar: __SITE_URL__/villas
+- Photo Gallery: __SITE_URL__/gallery
+- Guest Reviews: __SITE_URL__/reviews
+- Sitemap: __SITE_URL__/sitemap.xml

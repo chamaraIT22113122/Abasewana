@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { CalendarDays, Languages, Lock, Menu, Moon, Sun, X } from 'lucide-react'
+import { CalendarDays, Languages, Menu, Moon, Sun, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { RESORT_CONFIG } from '../data/resortData'
 import { useResort } from '../context/ResortContext'
@@ -109,7 +109,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Controls: Language, Theme, Admin, Book */}
+        {/* Right Controls: Language, Theme, Book */}
         <div className="hidden items-center gap-2 lg:flex">
           <button
             type="button"
@@ -138,18 +138,6 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           >
             {theme === 'day' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
-
-          <Link
-            to="/admin"
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold transition ${
-              useSolidBar && !isEvening
-                ? 'border-[#DCE3D6] bg-white/80 text-[#4E5B50] hover:border-[#13311A] hover:text-[#13311A]'
-                : 'border-[#F8F5EC]/25 text-[#F8F5EC]/85 hover:bg-[#F8F5EC]/15'
-            }`}
-          >
-            <Lock className="h-3.5 w-3.5" />
-            Admin
-          </Link>
 
           <button
             type="button"
@@ -210,22 +198,15 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                 {item.label}
               </NavLink>
             ))}
-            <div className="mt-2 grid grid-cols-2 gap-3">
+            <div className="mt-2">
               <button
                 type="button"
                 onClick={toggleLang}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#DCE3D6] bg-white py-3.5 text-sm font-bold text-[#13311A]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#DCE3D6] bg-white py-3.5 text-sm font-bold text-[#13311A]"
               >
                 <Languages className="h-4 w-4 text-[#D9921E]" />
                 {lang === 'en' ? 'සිංහල' : 'English'}
               </button>
-              <Link
-                to="/admin"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#DCE3D6] bg-[#E6EFE3]/80 py-3.5 text-sm font-semibold text-[#13311A]"
-              >
-                <Lock className="h-4 w-4" />
-                Admin
-              </Link>
             </div>
             <button
               type="button"

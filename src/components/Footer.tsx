@@ -60,11 +60,6 @@ export function Footer() {
                   {t.footer.links.reviews}
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="transition hover:text-[#F0B43C]">
-                  {t.footer.links.admin}
-                </Link>
-              </li>
             </ul>
           </div>
 

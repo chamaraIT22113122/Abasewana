@@ -28,6 +28,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build production bundle
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://chamarait22113122.github.io/Abasewana' }}
+          VITE_ADMIN_PIN_HASH: ${{ secrets.VITE_ADMIN_PIN_HASH }}
         run: npm run build
       - name: Add SPA 404 fallback
         run: cp dist/index.html dist/404.html

@@ -46,11 +46,31 @@ export const RESORT_CONFIG = {
   whatsappNumber: '94770000000',
   phoneDisplay: '+94 77 000 0000',
   email: 'stay@abasewana.lk',
-  locationName: 'Aba Sewana Family Resort, Galkulama, Anuradhapura, Sri Lanka',
+  locationName: 'AMBA Sewana Family Resort — අඹ සෙවන, Galkulama, Anuradhapura, Sri Lanka',
   locationAddress: 'Galkulama 50036, Anuradhapura, North Central Province, Sri Lanka',
+  latitude: 8.2996462,
+  longitude: 80.4799977,
+  googleMapsFtid: '0x3afc8bae22226e8f:0x41aac70184331b78',
   googleMapsUrl: 'https://maps.app.goo.gl/KCvhkf1fonxYYKpTA?g_st=ic',
   googleMapsEmbedUrl:
-    'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sAMBA+Sewana+Family+Resort,+Galkulama+50036!6i15',
+    'https://maps.google.com/maps?q=AMBA+Sewana+Family+Resort+-+%E0%B6%85%E0%B6%B9+%E0%B7%83%E0%B7%99%E0%B7%80%E0%B6%B1,+Galkulama+50036&ftid=0x3afc8bae22226e8f:0x41aac70184331b78&ll=8.2996462,80.4799977&z=16&ie=UTF8&iwloc=B&output=embed',
+}
+
+export function buildGoogleMapsEmbedUrl(params: {
+  latitude?: number
+  longitude?: number
+  locationName?: string
+  googleMapsFtid?: string
+  googleMapsEmbedUrl?: string
+}): string {
+  if (params.googleMapsEmbedUrl && params.googleMapsEmbedUrl.includes('output=embed')) {
+    return params.googleMapsEmbedUrl
+  }
+  const lat = params.latitude ?? RESORT_CONFIG.latitude
+  const lng = params.longitude ?? RESORT_CONFIG.longitude
+  const query = params.locationName?.trim() || `${lat},${lng}`
+  const ftidPart = params.googleMapsFtid ? `&ftid=${encodeURIComponent(params.googleMapsFtid)}` : ''
+  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}${ftidPart}&ll=${lat},${lng}&z=16&ie=UTF8&iwloc=B&output=embed`
 }
 
 export const VILLAS: VillaData[] = [

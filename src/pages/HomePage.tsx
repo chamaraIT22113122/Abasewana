@@ -18,7 +18,7 @@ import {
   Volume2,
 } from 'lucide-react'
 import { motion } from 'motion/react'
-import { RESORT_CONFIG, VILLAS, formatLkr } from '../data/resortData'
+import { RESORT_CONFIG, VILLAS, buildGoogleMapsEmbedUrl, formatLkr } from '../data/resortData'
 import { getT } from '../data/translations'
 import { useResort } from '../context/ResortContext'
 import { assetUrl } from '../utils/assetUrl'
@@ -526,8 +526,9 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
 
             <div className="min-h-[320px] overflow-hidden rounded-3xl border border-[#DCE3D6] bg-[#E6EFE3] shadow-xs sm:min-h-[380px] lg:col-span-7">
               <iframe
-                title="Aba Sewana Family Resort — Google Maps Location"
-                src={RESORT_CONFIG.googleMapsEmbedUrl}
+                title="AMBA Sewana Family Resort — Google Maps Location"
+                src={buildGoogleMapsEmbedUrl(settings)}
+                loading="lazy"
                 className="h-full min-h-[320px] w-full border-0 sm:min-h-[380px]"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

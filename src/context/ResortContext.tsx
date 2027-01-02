@@ -72,8 +72,11 @@ export interface ResortSettings {
   email: string
   locationName: string
   locationAddress: string
+  latitude: number
+  longitude: number
+  googleMapsFtid: string
   googleMapsUrl: string
-  adminPin: string
+  googleMapsEmbedUrl: string
 }
 
 const STORAGE_KEYS = {
@@ -413,8 +416,11 @@ const DEFAULT_SETTINGS: ResortSettings = {
   email: RESORT_CONFIG.email,
   locationName: RESORT_CONFIG.locationName,
   locationAddress: RESORT_CONFIG.locationAddress,
+  latitude: RESORT_CONFIG.latitude,
+  longitude: RESORT_CONFIG.longitude,
+  googleMapsFtid: RESORT_CONFIG.googleMapsFtid,
   googleMapsUrl: RESORT_CONFIG.googleMapsUrl,
-  adminPin: '1234',
+  googleMapsEmbedUrl: RESORT_CONFIG.googleMapsEmbedUrl,
 }
 
 export function calculateNights(checkIn: string, checkOut: string): number {
@@ -526,24 +532,44 @@ export function ResortProvider({ children }: { children: ReactNode }) {
     loadFromStorage(STORAGE_KEYS.reviews, SEED_REVIEWS),
   )
   const [settings, setSettings] = useState<ResortSettings>(() => {
-    const stored = loadFromStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
+    const stored = loadFromStorage<Partial<ResortSettings> & { adminPin?: string }>(
+      STORAGE_KEYS.settings,
+      DEFAULT_SETTINGS,
+    )
+    const { adminPin: _legacyPin, ...cleanStored } = stored
     const needsMapUpgrade =
-      !stored.googleMapsUrl ||
-      stored.googleMapsUrl === 'https://maps.google.com/?q=Anuradhapura,Sri+Lanka'
+      !cleanStored.googleMapsUrl ||
+      cleanStored.googleMapsUrl === 'https://maps.google.com/?q=Anuradhapura,Sri+Lanka'
+    const needsEmbedUpgrade =
+      !cleanStored.googleMapsEmbedUrl ||
+      cleanStored.googleMapsEmbedUrl.includes('origin=mfe')
     const needsAddressUpgrade =
-      !stored.locationAddress ||
-      stored.locationAddress === 'Anuradhapura, North Central Province, Sri Lanka'
+      !cleanStored.locationAddress ||
+      cleanStored.locationAddress === 'Anuradhapura, North Central Province, Sri Lanka'
     const needsNameUpgrade =
-      !stored.locationName ||
-      stored.locationName === 'Aba Sewana Family Resort, Anuradhapura, Sri Lanka'
+      !cleanStored.locationName ||
+      cleanStored.locationName === 'Aba Sewana Family Resort, Anuradhapura, Sri Lanka' ||
+      cleanStored.locationName === 'Aba Sewana Family Resort, Galkulama, Anuradhapura, Sri Lanka'
     return {
       ...DEFAULT_SETTINGS,
-      ...stored,
-      googleMapsUrl: needsMapUpgrade ? DEFAULT_SETTINGS.googleMapsUrl : stored.googleMapsUrl,
+      ...cleanStored,
+      googleMapsUrl: needsMapUpgrade ? DEFAULT_SETTINGS.googleMapsUrl : cleanStored.googleMapsUrl!,
+      googleMapsEmbedUrl: needsEmbedUpgrade
+        ? DEFAULT_SETTINGS.googleMapsEmbedUrl
+        : cleanStored.googleMapsEmbedUrl!,
       locationAddress: needsAddressUpgrade
         ? DEFAULT_SETTINGS.locationAddress
-        : stored.locationAddress,
-      locationName: needsNameUpgrade ? DEFAULT_SETTINGS.locationName : stored.locationName,
+        : cleanStored.locationAddress!,
+      locationName: needsNameUpgrade ? DEFAULT_SETTINGS.locationName : cleanStored.locationName!,
+      latitude:
+        typeof cleanStored.latitude === 'number' && !Number.isNaN(cleanStored.latitude)
+          ? cleanStored.latitude
+          : DEFAULT_SETTINGS.latitude,
+      longitude:
+        typeof cleanStored.longitude === 'number' && !Number.isNaN(cleanStored.longitude)
+          ? cleanStored.longitude
+          : DEFAULT_SETTINGS.longitude,
+      googleMapsFtid: cleanStored.googleMapsFtid || DEFAULT_SETTINGS.googleMapsFtid,
     }
   })
 
