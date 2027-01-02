@@ -8,6 +8,8 @@ import {
   Camera,
   Car,
   Leaf,
+  MapPin,
+  Navigation,
   Quote,
   Sparkles,
   Star,
@@ -56,7 +58,7 @@ const MARQUEE_ITEMS = [
 
 export function HomePage({ onOpenBooking }: HomePageProps) {
   const [slideIdx, setSlideIdx] = useState(0)
-  const { reviews, galleryPhotos, lang } = useResort()
+  const { reviews, galleryPhotos, settings, lang } = useResort()
   const t = getT(lang)
 
   // Gentle auto-cycle between Villa 01 & Villa 02 hero shots every 7 seconds
@@ -471,6 +473,67 @@ export function HomePage({ onOpenBooking }: HomePageProps) {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* LOCATION & GOOGLE MAPS DIRECTIONS */}
+      <section className="border-t border-[#DCE3D6] bg-white py-20 sm:py-24">
+        <div className="fluid-container">
+          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-3xl border border-[#DCE3D6] bg-[#F8F5EC] p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#D9921E]">
+                  <MapPin className="h-4 w-4 text-[#2E6B38]" />
+                  {lang === 'si' ? 'පිහිටීම සහ ගමන් මාර්ගය' : 'Location & Directions'}
+                </span>
+                <h2 className="mt-2 font-display text-3xl font-semibold text-[#13311A] sm:text-4xl">
+                  {lang === 'si'
+                    ? 'අනුරාධපුර ගල්කුලම අඹ සෙවණ වෙත පහසුවෙන් පිවිසෙන්න.'
+                    : 'Find Aba Sewana in Galkulama, Anuradhapura.'}
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#4E5B50]">
+                  {lang === 'si'
+                    ? 'අනුරාධපුර පූජා නගරයට පහසුවෙන් ළඟා විය හැකි නිස්කලංක පරිසරයක, වෑන් සහ බස් රථ සඳහා පුළුල් පිවිසුම් මාර්ගය සහිතව පිහිටා ඇත.'
+                    : 'Peacefully tucked in Galkulama (50036) with easy road access for cars, family vans, and pilgrimage coaches—just a smooth drive from Anuradhapura Sacred City.'}
+                </p>
+
+                <div className="mt-6 rounded-2xl border border-[#DCE3D6] bg-white p-4 text-sm text-[#13311A]">
+                  <p className="font-semibold">AMBA Sewana Family Resort — අඹ සෙවන</p>
+                  <p className="mt-1 text-xs text-[#4E5B50]">{settings.locationAddress}</p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={settings.googleMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#13311A] px-5 py-3 text-sm font-semibold text-[#F8F5EC] transition hover:bg-[#1E4A28]"
+                >
+                  <Navigation className="h-4 w-4 text-[#F0B43C]" />
+                  {lang === 'si' ? 'Google Maps විවෘත කරන්න' : 'Open in Google Maps'}
+                </a>
+                <a
+                  href={`https://wa.me/${settings.whatsappNumber}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#DCE3D6] bg-white px-5 py-3 text-sm font-semibold text-[#13311A] transition hover:border-[#13311A]"
+                >
+                  {lang === 'si' ? 'මාර්ග විස්තර අසන්න' : 'Ask Directions on WhatsApp'}
+                </a>
+              </div>
+            </div>
+
+            <div className="min-h-[320px] overflow-hidden rounded-3xl border border-[#DCE3D6] bg-[#E6EFE3] shadow-xs sm:min-h-[380px] lg:col-span-7">
+              <iframe
+                title="Aba Sewana Family Resort — Google Maps Location"
+                src={RESORT_CONFIG.googleMapsEmbedUrl}
+                className="h-full min-h-[320px] w-full border-0 sm:min-h-[380px]"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
         </div>
       </section>
 

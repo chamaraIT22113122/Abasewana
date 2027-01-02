@@ -455,6 +455,7 @@ export function generateWhatsAppBillMessage(booking: BookingRecord, settings: Re
     `*Balance Due:* ${fmt(balanceDue)}`,
     `━━━━━━━━━━━━━━━━━━━━`,
     `📍 ${settings.locationName}`,
+    `🗺️ ${settings.googleMapsUrl}`,
     `📞 ${settings.phoneDisplay}`,
     `Thank you for choosing Aba Sewana Family Resort!`,
   ].filter(Boolean)
@@ -524,9 +525,27 @@ export function ResortProvider({ children }: { children: ReactNode }) {
   const [reviews, setReviews] = useState<GuestReview[]>(() =>
     loadFromStorage(STORAGE_KEYS.reviews, SEED_REVIEWS),
   )
-  const [settings, setSettings] = useState<ResortSettings>(() =>
-    loadFromStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS),
-  )
+  const [settings, setSettings] = useState<ResortSettings>(() => {
+    const stored = loadFromStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
+    const needsMapUpgrade =
+      !stored.googleMapsUrl ||
+      stored.googleMapsUrl === 'https://maps.google.com/?q=Anuradhapura,Sri+Lanka'
+    const needsAddressUpgrade =
+      !stored.locationAddress ||
+      stored.locationAddress === 'Anuradhapura, North Central Province, Sri Lanka'
+    const needsNameUpgrade =
+      !stored.locationName ||
+      stored.locationName === 'Aba Sewana Family Resort, Anuradhapura, Sri Lanka'
+    return {
+      ...DEFAULT_SETTINGS,
+      ...stored,
+      googleMapsUrl: needsMapUpgrade ? DEFAULT_SETTINGS.googleMapsUrl : stored.googleMapsUrl,
+      locationAddress: needsAddressUpgrade
+        ? DEFAULT_SETTINGS.locationAddress
+        : stored.locationAddress,
+      locationName: needsNameUpgrade ? DEFAULT_SETTINGS.locationName : stored.locationName,
+    }
+  })
 
   useEffect(() => {
     try {

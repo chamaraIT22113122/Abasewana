@@ -46,9 +46,11 @@ export const RESORT_CONFIG = {
   whatsappNumber: '94770000000',
   phoneDisplay: '+94 77 000 0000',
   email: 'stay@abasewana.lk',
-  locationName: 'Aba Sewana Family Resort, Anuradhapura, Sri Lanka',
-  locationAddress: 'Anuradhapura, North Central Province, Sri Lanka',
-  googleMapsUrl: 'https://maps.google.com/?q=Anuradhapura,Sri+Lanka',
+  locationName: 'Aba Sewana Family Resort, Galkulama, Anuradhapura, Sri Lanka',
+  locationAddress: 'Galkulama 50036, Anuradhapura, North Central Province, Sri Lanka',
+  googleMapsUrl: 'https://maps.app.goo.gl/KCvhkf1fonxYYKpTA?g_st=ic',
+  googleMapsEmbedUrl:
+    'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sAMBA+Sewana+Family+Resort,+Galkulama+50036!6i15',
 }
 
 export const VILLAS: VillaData[] = [
